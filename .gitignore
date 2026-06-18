@@ -1,0 +1,43 @@
+# SSL / secrets
+telerobot/ssl_cert/server.key
+telerobot/ssl_cert/server.crt
+*.pem
+*.key
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+**/.venv/
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+**/.claude/
+*.swp
+
+# Build / logs
+build/
+dist/
+*.log
+
+# LFS pointer artifacts (HuggingFace lerobot test data — actual binaries unavailable locally)
+**/tests/artifacts/

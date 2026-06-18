@@ -1,0 +1,68 @@
+# Telerobot Configuration — Skill 2 (Bomb / Explosive removal)
+# Same hardware setup as config.yaml; only the dataset section differs
+# so bomb episodes are recorded to a separate repo from battery episodes.
+# Use:  poetry run telerobot -c config_bomb.yaml
+robot:
+  id: duo_robot
+  fps: 30
+  use_rerun: false
+
+cameras:
+  right_wrist:
+    index: 4
+    width: 320
+    height: 240
+    fourcc: MJPG
+  main:
+    index: 2
+    width: 320
+    height: 240
+    fourcc: MJPG
+
+arms:
+  left:
+    type: so101
+    port: /dev/ttyACM_L_FOLLOWER
+    use_degrees: true
+    cameras: [main]
+    regularization: 1.0e-3
+    end_effector_step_sizes: { x: 0.8, y: 0.8, z: 0.8 }
+    end_effector_bounds:
+      min: [-1.0, -1.0, -1.0]
+      max: [1.0, 1.0, 1.0]
+    max_ee_step_m: 0.50
+    gripper_speed_factor: 20.0
+    initial_pose:
+      shoulder_pan: -12.84
+      shoulder_lift: -105.98
+      elbow_flex: 98.42
+      wrist_flex: -0.48
+      wrist_roll: -0.84
+      gripper: 2.11
+  right:
+    type: so101
+    port: /dev/ttyACM_R_FOLLOWER
+    use_degrees: true
+    cameras: [right_wrist]
+    regularization: 1.0e-3
+    end_effector_step_sizes: { x: 0.8, y: 0.8, z: 0.8 }
+    end_effector_bounds:
+      min: [-1.0, -1.0, -1.0]
+      max: [1.0, 1.0, 1.0]
+    max_ee_step_m: 0.50
+    gripper_speed_factor: 20.0
+    initial_pose:
+      shoulder_pan: -2.51
+      shoulder_lift: -104.31
+      elbow_flex: 95.43
+      wrist_flex: 5.32
+      wrist_roll: 2.95
+      gripper: 1.24
+
+# Skill 2 — bomb / explosive removal branch.
+# Battery branch lives in config.yaml (kmg0620/skill2_hazard_removal).
+# Merge both into kmg0620/skill2_hazard_merged with merge_skill2_datasets.py.
+dataset:
+  repo_id: "kmg0620/pick_bomb"
+  single_task: "Pick up the bomb and put it in the box."
+  push_to_hub: true
